@@ -41,7 +41,7 @@ const TSTEditor = (function() {
     };
 
     const init = async () => {
-        if(xsltPolyfillReady) await xsltPolyfillReady();
+        if(window.xsltPolyfillReady) await window.xsltPolyfillReady();
 
         lf.length().then(n => {if(n>0) autosaved.fill();});
         document.getElementById('file').addEventListener('change',file.select,false);
