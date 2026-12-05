@@ -41,8 +41,6 @@ const TSTEditor = (function() {
     };
 
     const init = async () => {
-        if(window.xsltPolyfillReady) await window.xsltPolyfillReady();
-
         lf.length().then(n => {if(n>0) autosaved.fill();});
         document.getElementById('file').addEventListener('change',file.select,false);
         document.getElementById('newfile').addEventListener('click',file.startnew);
@@ -277,6 +275,8 @@ const TSTEditor = (function() {
             /*if(!state.xStyle)
                 state.xStyle = file.syncLoad(state.xSheet);*/
             const go = async (xslt) => {
+                if(window.xsltPolyfillReady) await window.xsltPolyfillReady();
+
                 if(xslt) state.xStyle = xslt;
                 const result = await xml.XSLTransform(state.xStyle,xstr);
                 const body = document.getElementById('headerviewer');
