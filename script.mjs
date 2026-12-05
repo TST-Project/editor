@@ -40,7 +40,9 @@ const TSTEditor = (function() {
       return lang;
     };
 
-    const init = () => {
+    const init = async () => {
+        if(xsltPolyfillReady) await xsltPolyfillReady();
+
         lf.length().then(n => {if(n>0) autosaved.fill();});
         document.getElementById('file').addEventListener('change',file.select,false);
         document.getElementById('newfile').addEventListener('click',file.startnew);
@@ -289,9 +291,8 @@ const TSTEditor = (function() {
                     const annos = state.annoMaps.get(facs.dataset.manifest);
                     if(annos) TSTViewer.setAnnotations(annos);
                 }
-                else {
-                    if(viewer) viewer.remove();
-                }
+                else if(viewer) 
+                  viewer.style.display = 'none';
 
                 const rec = document.getElementById('recordcontainer');
                 if(rec) rec.remove();
